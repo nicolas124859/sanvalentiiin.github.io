@@ -1,0 +1,161 @@
+body {  
+  margin: 0;
+  min-height: 100svh;
+  font-family: Arial, sans-serif;
+  background-image: url("san.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: -1;
+}
+
+/* 🌸 INTRO */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 1s ease forwards;
+}
+
+.intro.hide {
+  animation: fadeOut 0.8s ease forwards;
+}
+
+.intro-card {
+  background: rgba(0,0,0,0.65);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  color: white;
+  width: 300px;
+  animation: zoomIn 1s ease forwards;
+}
+
+.intro-card h1 {
+  min-height: 60px;
+  font-size: 26px;
+  margin-bottom: 25px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #ff4081;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.intro-card button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #ff4081;
+  color: white;
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  width: 340px;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  color: white;
+}
+
+.title-bg {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 20px;
+  padding: 20px 15px;
+  margin-bottom: 20px;
+}
+
+img {
+  width: 220px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  transition: 0.3s ease;
+}
+
+.buttons.single {
+  justify-content: center;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#yesBtn {
+  background: #ff4081;
+  color: white;
+}
+
+#noBtn {
+  background: rgba(255,255,255,0.85);
+  color: #333;
+}
+
+/* 💗 CORAZONES */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+}
